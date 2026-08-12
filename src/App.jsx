@@ -193,14 +193,14 @@ const DeepDive = ({ allVocab, search, onScore, onChar }) => {
   ];
 
   return (
-    <div className="flex gap-6 h-full min-h-0">
+    <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 h-full min-h-0 min-w-0">
       {/* Word list */}
-      <div className="w-80 shrink-0 flex flex-col gap-3">
+      <div className="w-full lg:w-80 shrink-0 min-w-0 flex flex-col gap-3 max-h-60 lg:max-h-none overflow-hidden">
         {/* Filter chips */}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {chips.map(c => (
             <button key={c.id} onClick={() => { setFilter(c.id); setIdx(0); }}
-              className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+              className="px-3 py-1 rounded-full text-xs font-medium transition-all whitespace-nowrap"
               style={{
                 background: filter === c.id ? `${PALETTE.gold}22` : PALETTE.elevated,
                 color: filter === c.id ? PALETTE.gold : PALETTE.muted,
@@ -211,19 +211,19 @@ const DeepDive = ({ allVocab, search, onScore, onChar }) => {
           ))}
         </div>
         {/* Virtual-ish scroll: slice visible */}
-        <div className="flex-1 overflow-y-auto flex flex-col gap-1 pr-1"
+        <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 pr-1"
           style={{ scrollbarWidth: 'thin', scrollbarColor: `${PALETTE.border} transparent` }}>
           {filtered.map((v, i) => (
             <button key={v.id} onClick={() => setIdx(i)}
-              className="w-full text-left px-3 py-2 rounded-xl transition-all flex items-center gap-3"
+              className="w-full text-left px-3 py-2 rounded-xl transition-all flex items-center gap-3 min-w-0"
               style={{
                 background: i === filtered.indexOf(vocab) ? `${PALETTE.gold}18` : 'transparent',
                 border: `1px solid ${i === filtered.indexOf(vocab) ? `${PALETTE.gold}40` : 'transparent'}`,
               }}>
-              <span style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 700, fontSize: 18, color: PALETTE.paper }}>{v.w}</span>
-              <div className="flex flex-col">
+              <span style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 700, fontSize: 18, color: PALETTE.paper, flexShrink: 0 }}>{v.w}</span>
+              <div className="flex flex-col min-w-0">
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: PALETTE.gold }}>{v.p}</span>
-                <span style={{ fontSize: 11, color: PALETTE.muted, fontFamily: "'Inter', sans-serif" }}>{v.v}</span>
+                <span style={{ fontSize: 11, color: PALETTE.muted, fontFamily: "'Inter', sans-serif", overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.v}</span>
               </div>
             </button>
           ))}
@@ -232,17 +232,17 @@ const DeepDive = ({ allVocab, search, onScore, onChar }) => {
 
       {/* Detail card */}
       {vocab && (
-        <div className="flex-1 flex flex-col gap-4 overflow-y-auto"
+        <div className="w-full min-w-0 flex-1 flex flex-col gap-4 overflow-y-auto"
           style={{ scrollbarWidth: 'thin', scrollbarColor: `${PALETTE.border} transparent` }}>
           {/* Header */}
-          <div className="flex items-start justify-between">
-            <div>
-              <div style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 700, fontSize: '4rem', color: PALETTE.paper, lineHeight: '1.1' }}>{vocab.w}</div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between min-w-0">
+            <div className="min-w-0">
+              <div style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 700, fontSize: 'clamp(2.5rem, 14vw, 4rem)', color: PALETTE.paper, lineHeight: '1.1' }}>{vocab.w}</div>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '1.1rem', color: PALETTE.gold, marginTop: 4 }}>{vocab.p}</div>
               <div style={{ fontSize: '0.95rem', color: PALETTE.paper, marginTop: 4, fontFamily: "'Inter', sans-serif" }}>{vocab.v}</div>
               <div style={{ fontSize: '0.85rem', color: PALETTE.muted, marginTop: 2, fontFamily: "'Inter', sans-serif", fontStyle: 'italic' }}>{vocab.zh}</div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 shrink-0">
               <button onClick={() => speak(vocab.w)} className="p-2 rounded-xl transition-all hover:scale-110"
                 style={{ background: PALETTE.elevated, border: `1px solid ${PALETTE.border}` }}>
                 <Volume2 size={20} color={PALETTE.gold}/>
@@ -306,17 +306,17 @@ const DeepDive = ({ allVocab, search, onScore, onChar }) => {
           <Section title="词语搭配 / Đặt câu">
             <div className="flex flex-col gap-2">
               {vocab.collo?.map((c, i) => (
-                <div key={i} className="rounded-xl overflow-hidden" style={{ background: PALETTE.bg, border: `1px solid ${PALETTE.border}` }}>
-                  <div className="px-4 py-2 flex items-center gap-3">
-                    <span className="px-2 py-0.5 rounded text-xs font-medium"
+                <div key={i} className="rounded-xl overflow-hidden min-w-0" style={{ background: PALETTE.bg, border: `1px solid ${PALETTE.border}` }}>
+                  <div className="px-4 py-2 flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                    <span className="px-2 py-0.5 rounded text-xs font-medium whitespace-nowrap shrink-0"
                       style={{ background: `${PALETTE.gold}22`, color: PALETTE.gold, fontFamily: "'JetBrains Mono', monospace" }}>
                       {c.pattern}
                     </span>
-                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: PALETTE.paper }}>{c.words.join(', ')}</span>
+                    <span className="min-w-0 break-words" style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: PALETTE.paper }}>{c.words.join(', ')}</span>
                   </div>
-                  <div className="px-4 py-3 border-t" style={{ borderColor: PALETTE.border }}>
-                    <div style={{ fontFamily: "'Noto Serif SC', serif", fontSize: '0.9rem', color: PALETTE.paper }}>{c.sentence_zh}</div>
-                    <div style={{ fontSize: '0.8rem', color: PALETTE.muted, marginTop: 2, fontFamily: "'Inter', sans-serif" }}>{c.sentence_vi}</div>
+                  <div className="px-4 py-3 border-t min-w-0" style={{ borderColor: PALETTE.border }}>
+                    <div className="break-words" style={{ fontFamily: "'Noto Serif SC', serif", fontSize: '0.9rem', color: PALETTE.paper }}>{c.sentence_zh}</div>
+                    <div className="break-words" style={{ fontSize: '0.8rem', color: PALETTE.muted, marginTop: 2, fontFamily: "'Inter', sans-serif" }}>{c.sentence_vi}</div>
                   </div>
                 </div>
               ))}
@@ -847,7 +847,7 @@ export default function App() {
       {/* Main */}
       <div className="flex-1 flex flex-col min-h-screen">
         {/* Top bar */}
-        <header className="flex items-center justify-between px-6 py-4 shrink-0"
+        <header className="flex items-center justify-between px-4 py-3 lg:px-6 lg:py-4 shrink-0"
           style={{ borderBottom: `1px solid ${PALETTE.border}`, background: `${PALETTE.bg}cc` }}>
           <div className="flex items-center gap-3">
             <Home size={16} color={PALETTE.muted}/>
@@ -862,7 +862,7 @@ export default function App() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 px-6 py-6 relative z-10 overflow-hidden pb-20 lg:pb-6">
+        <main className="flex-1 min-w-0 px-4 py-4 lg:px-6 lg:py-6 relative z-10 overflow-hidden pb-20 lg:pb-6">
           {renderMode()}
         </main>
       </div>
