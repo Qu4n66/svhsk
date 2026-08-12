@@ -2,6 +2,8 @@
 
 A React + Vite vocabulary learning app for HSK 5 Mandarin Chinese.
 
+The vocabulary database combines the app's curated entries with the 1,298-word HSK 5 list from [plaktos/hsk_csv](https://github.com/plaktos/hsk_csv). Imported English glosses are machine-translated into Vietnamese and should be reviewed for nuance.
+
 ## Local development
 
 ```bash
